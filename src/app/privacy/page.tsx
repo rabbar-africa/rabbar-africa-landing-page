@@ -123,14 +123,14 @@ const sections: LegalSection[] = [
           information about the vehicles you ask us to maintain.
         </p>
         <p>
-          <strong>Automatically, if you accept cookies.</strong> On our website,
-          and only if you accept cookies, Google Analytics and Google Ads
-          collect information such as the pages you visit, your browser and
-          device, your approximate location and the site that referred you (see
-          section 11). The {APP} has no analytics or advertising trackers. Like
-          any online service, our hosting providers keep standard server logs,
-          such as IP addresses and request times, for security and
-          troubleshooting.
+          <strong>Automatically, if you accept cookies.</strong> On our website
+          and in the {APP}, and only if you accept cookies, Google Analytics,
+          Google Ads and the Meta Pixel collect information such as the pages
+          you visit, the buttons you tap, your browser and device, your
+          approximate location and the advert or site that referred you (see
+          section 11). Like any online service, our hosting providers keep
+          standard server logs, such as IP addresses and request times, for
+          security and troubleshooting.
         </p>
       </>
     ),
@@ -391,6 +391,10 @@ const sections: LegalSection[] = [
               "Kept as evidence that we acted on the request. It holds the business name and who asked, but no customer details.",
             ],
             [
+              "Advertising consent and campaign details",
+              "While your account exists. Meta identifiers, IP address and browser details are deleted as soon as you withdraw consent.",
+            ],
+            [
               "Enquiries to us",
               "As long as needed to deal with your enquiry and any follow-up",
             ],
@@ -405,30 +409,55 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          <strong>Our website</strong> can use cookies set by Google Analytics
-          and Google Ads. They count visits, show which pages are useful, and
-          measure whether people who click our adverts go on to contact us.
+          <strong>Our website and the {APP}</strong> can use cookies set by
+          Google Analytics, Google Ads and the Meta Pixel (Meta runs Facebook
+          and Instagram). They count visits, show which pages are useful, and
+          measure whether people who click our adverts go on to contact us, sign
+          up or pay for a plan.
+        </p>
+        <p>
+          <strong>What Meta receives.</strong> If you accept, the Meta Pixel
+          tells Meta when you view a page, tap to sign up or contact us, create
+          an account, start a payment or pay for a plan, with the plan and
+          amount. When you create an account in the app, it also sends your
+          email address, phone number and account number so Meta can match the
+          sign-up to the advert you came from; the Pixel turns them into one-way
+          hashes in your browser before they leave it. Meta uses this to measure
+          and improve our adverts, under its own terms and privacy policy.
+        </p>
+        <p>
+          <strong>From our servers too.</strong> Browsers sometimes block the
+          Pixel, and some payments, such as automatic renewals, happen with no
+          web page open. So, again only if you accepted, our servers also tell
+          Meta when you create an account and each time you pay for a plan,
+          through Meta&apos;s Conversions API. They send the same details as the
+          Pixel, with your email address, phone number and account number hashed
+          first, plus Meta&apos;s cookie identifiers and the IP address and
+          browser details from when you signed up. To do this we keep those
+          identifiers, and which advert or campaign brought you, with your
+          account. If you withdraw consent, we stop sending events and delete
+          the identifiers; we keep only the campaign name.
         </p>
         <p>
           <strong>Only if you accept.</strong> When you first visit, a banner
           asks whether we may use these cookies, with equal Accept and Decline
-          buttons. Until you accept, no Google Analytics or Google Ads code
-          loads and no such cookies are set, and the website works fully either
-          way. Your choice is saved in your browser&apos;s local storage so we
-          don&apos;t ask on every page.
+          buttons. Until you accept, no Google Analytics, Google Ads or Meta
+          Pixel code loads and no such cookies are set, and the website and app
+          work fully either way. Your choice is saved in a cookie on
+          rabbar.africa, so the website and the {APP} share it and you are only
+          asked once.
         </p>
         <p>
-          <strong>The {APP}</strong> uses only what it needs to work: cookies
-          that keep you signed in, and local storage that remembers settings
-          such as which menus you have open. It has no analytics or advertising
-          cookies.
+          <strong>Cookies the {APP} always uses</strong> are the ones it needs
+          to work: cookies that keep you signed in, and local storage that
+          remembers settings such as which menus you have open.
         </p>
-        <p>You can control website cookies:</p>
+        <p>You can control these cookies:</p>
         <ul>
           <li>
             Change your choice at any time with <strong>Cookie settings</strong>{" "}
-            at the bottom of every page. If you withdraw consent, we delete the
-            Google cookies we set.
+            at the bottom of every page of our website, or in the app. If you
+            withdraw consent, we delete the Google and Meta cookies we set.
           </li>
           <li>
             Block or delete cookies in your browser settings. Our website will
@@ -442,6 +471,17 @@ const sections: LegalSection[] = [
               rel="noopener noreferrer"
             >
               Google Analytics opt-out browser add-on
+            </a>
+            .
+          </li>
+          <li>
+            Manage the adverts you see on Facebook and Instagram in your{" "}
+            <a
+              href="https://accountscenter.facebook.com/ad_preferences"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Meta ad preferences
             </a>
             .
           </li>

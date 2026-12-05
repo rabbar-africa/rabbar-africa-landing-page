@@ -1,4 +1,5 @@
 import { ArrowRight, MessageCircle } from "lucide-react";
+import { WhatsAppCta } from "@/components/tracking/WhatsAppCta";
 import { platformDemoLink } from "@/data/constant";
 import { COMPANY } from "@/data/legal";
 import { StartLink } from "./StartLink";
@@ -17,7 +18,10 @@ export function FinalCTA() {
         </p>
 
         <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
-          <StartLink className="group inline-flex items-center justify-center gap-2 rounded-lg bg-[#001F3E] px-8 py-4 font-semibold text-white transition-all hover:bg-[#013064] hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#001F3E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#DAE648]">
+          <StartLink
+            location="final-cta"
+            className="group inline-flex items-center justify-center gap-2 rounded-lg bg-[#001F3E] px-8 py-4 font-semibold text-white transition-all hover:bg-[#013064] hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#001F3E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#DAE648]"
+          >
             Get started free
             <ArrowRight
               size={20}
@@ -26,15 +30,14 @@ export function FinalCTA() {
             />
           </StartLink>
 
-          <a
+          <WhatsAppCta
+            location="final-cta"
             href={platformDemoLink}
-            target="_blank"
-            rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-[#001F3E]/25 px-8 py-4 font-semibold text-[#001F3E] transition-colors hover:border-[#001F3E]/50 hover:bg-white/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#001F3E]"
           >
             <MessageCircle size={20} aria-hidden="true" />
             Talk to us on WhatsApp
-          </a>
+          </WhatsAppCta>
         </div>
 
         <p className="mt-6 text-sm text-[#013064]">{COMPANY.phone}</p>

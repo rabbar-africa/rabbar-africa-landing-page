@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { WhatsAppCta } from "@/components/tracking/WhatsAppCta";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check, MessageCircle } from "lucide-react";
@@ -132,7 +133,10 @@ export function FeaturePage({
               </p>
 
               <div className="mt-9 flex flex-col sm:flex-row gap-4">
-                <StartLink className="group inline-flex items-center justify-center gap-2 rounded-lg bg-[#DAE648] px-7 py-3.5 font-semibold text-[#001F3E] transition-all hover:bg-[#E8F34F] hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DAE648] focus-visible:ring-offset-2 focus-visible:ring-offset-[#001F3E]">
+                <StartLink
+                  location={`feature-hero:${path}`}
+                  className="group inline-flex items-center justify-center gap-2 rounded-lg bg-[#DAE648] px-7 py-3.5 font-semibold text-[#001F3E] transition-all hover:bg-[#E8F34F] hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DAE648] focus-visible:ring-offset-2 focus-visible:ring-offset-[#001F3E]"
+                >
                   Get started free
                   <ArrowRight
                     size={18}
@@ -140,15 +144,14 @@ export function FeaturePage({
                     aria-hidden="true"
                   />
                 </StartLink>
-                <a
+                <WhatsAppCta
+                  location={`feature-hero:${path}`}
                   href={platformDemoLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/25 px-7 py-3.5 font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
                 >
                   <MessageCircle size={18} aria-hidden="true" />
                   Talk to us on WhatsApp
-                </a>
+                </WhatsAppCta>
               </div>
 
               <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-gray-300">

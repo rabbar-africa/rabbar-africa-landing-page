@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { WhatsAppCta } from "@/components/tracking/WhatsAppCta";
 import { ArrowRight, Check, MessageCircle } from "lucide-react";
 import { platformDemoLink } from "@/data/constant";
 import { StartLink } from "./StartLink";
@@ -35,7 +36,10 @@ export function PlatformHero() {
           </p>
 
           <div className="mt-9 flex flex-col sm:flex-row gap-4">
-            <StartLink className="group inline-flex items-center justify-center gap-2 rounded-lg bg-[#DAE648] px-7 py-3.5 font-semibold text-[#001F3E] transition-all hover:bg-[#E8F34F] hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DAE648] focus-visible:ring-offset-2 focus-visible:ring-offset-[#001F3E]">
+            <StartLink
+              location="home-hero"
+              className="group inline-flex items-center justify-center gap-2 rounded-lg bg-[#DAE648] px-7 py-3.5 font-semibold text-[#001F3E] transition-all hover:bg-[#E8F34F] hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DAE648] focus-visible:ring-offset-2 focus-visible:ring-offset-[#001F3E]"
+            >
               Get started free
               <ArrowRight
                 size={18}
@@ -44,15 +48,14 @@ export function PlatformHero() {
               />
             </StartLink>
 
-            <a
+            <WhatsAppCta
+              location="home-hero"
               href={platformDemoLink}
-              target="_blank"
-              rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/25 px-7 py-3.5 font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
             >
               <MessageCircle size={18} aria-hidden="true" />
               Talk to us on WhatsApp
-            </a>
+            </WhatsAppCta>
           </div>
 
           <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-gray-300">

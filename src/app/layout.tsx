@@ -3,6 +3,7 @@ import { Space_Grotesk, Inter } from "next/font/google";
 import "./globals.css";
 import GoogleAnalytics from "@/components/GoogleAnalyticsWrapper";
 import { CookieConsent } from "@/components/consent/CookieConsent";
+import { SiteTracking } from "@/components/tracking/SiteTracking";
 /** Display face — geometric and slightly technical, to match the wordmark. */
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-display-face",
@@ -129,9 +130,10 @@ export default function RootLayout({
       <body
         className={`${spaceGrotesk.variable} ${inter.variable} antialiased`}
       >
-        {/* Google Analytics and Ads load only after the visitor accepts
-            cookies (NDPC GAID 2025): see CookieConsent. */}
+        {/* Google Analytics, Google Ads and the Meta Pixel load only after
+            the visitor accepts cookies (NDPC GAID 2025): see CookieConsent. */}
         <GoogleAnalytics />
+        <SiteTracking />
         {children}
         <CookieConsent />
       </body>

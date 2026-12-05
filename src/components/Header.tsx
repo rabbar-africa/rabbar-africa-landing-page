@@ -43,7 +43,10 @@ export function Header() {
                 Sign in
               </a>
             )}
-            <StartLink className="bg-[#DAE648] text-[#001F3E] px-6 py-2 rounded-lg hover:bg-[#E8F34F] font-semibold transition-all hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#013064] focus-visible:ring-offset-2">
+            <StartLink
+              location="header"
+              className="bg-[#DAE648] text-[#001F3E] px-6 py-2 rounded-lg hover:bg-[#E8F34F] font-semibold transition-all hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#013064] focus-visible:ring-offset-2"
+            >
               Get started
             </StartLink>
           </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { Fragment, useState } from "react";
+import { WhatsAppCta } from "@/components/tracking/WhatsAppCta";
 import { Check, Minus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { Plan, PlanLimit } from "@/lib/plans";
@@ -199,16 +200,16 @@ export function ComparisonTable({
                         : `${money(plan.monthlyPrice, plan.currency)}/month`}
                 </span>
                 {plan.contactSales ? (
-                  <a
+                  <WhatsAppCta
+                    location="pricing-table-enterprise"
                     href={contactLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
                     className="mt-3 inline-flex items-center justify-center rounded-lg border border-gray-300 px-3 py-2 text-sm font-semibold text-[#001F3E] transition-colors hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#013064]"
                   >
                     Talk to us
-                  </a>
+                  </WhatsAppCta>
                 ) : (
                   <StartLink
+                    location="pricing-table"
                     plan={planQueryFor(plan)}
                     interval={intervalFor(plan, yearly)}
                     className={cn(

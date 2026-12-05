@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowRight, Check, Info, MessageCircle } from "lucide-react";
+import { WhatsAppCta } from "@/components/tracking/WhatsAppCta";
 import { cn } from "@/lib/utils";
 import type { Plan } from "@/lib/plans";
 import {
@@ -281,6 +282,7 @@ export function PlanCards({
               </ul>
 
               <StartLink
+                location="pricing-card"
                 plan={planQueryFor(plan)}
                 interval={intervalFor(plan, yearly)}
                 className={cn(
@@ -313,15 +315,14 @@ export function PlanCards({
             </h3>
             <p className="mt-1 text-gray-600">{plan.description}</p>
           </div>
-          <a
+          <WhatsAppCta
+            location="pricing-enterprise"
             href={contactLink}
-            target="_blank"
-            rel="noopener noreferrer"
             className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border-2 border-[#001F3E] px-6 py-3 font-semibold text-[#001F3E] transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#013064]"
           >
             <MessageCircle size={18} aria-hidden="true" />
             Talk to us
-          </a>
+          </WhatsAppCta>
         </div>
       ))}
     </div>

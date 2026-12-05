@@ -69,7 +69,10 @@ export function MobileNav() {
               ))}
 
               <div className="pt-4 space-y-3">
-                <StartLink className="block w-full text-center bg-[#DAE648] text-[#001F3E] px-6 py-3 rounded-lg hover:bg-[#E8F34F] font-semibold transition-colors">
+                <StartLink
+                  location="mobile-menu"
+                  className="block w-full text-center bg-[#DAE648] text-[#001F3E] px-6 py-3 rounded-lg hover:bg-[#E8F34F] font-semibold transition-colors"
+                >
                   Get started
                 </StartLink>
                 {appLoginLink && (

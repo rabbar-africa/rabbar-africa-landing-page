@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Check } from "lucide-react";
 import { Header } from "@/components/Header";
+import { MetaViewContent } from "@/components/tracking/SiteTracking";
 import { Footer } from "@/components/Footer";
 import { FAQ, FinalCTA } from "@/components/platform";
 import { PlanCards } from "@/components/pricing/PlanCards";
@@ -67,6 +68,7 @@ export default async function PricingPage() {
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
+      <MetaViewContent name="pricing" />
       <Header />
 
       <main>

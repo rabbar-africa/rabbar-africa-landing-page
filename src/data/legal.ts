@@ -20,7 +20,7 @@ export const COMPANY = {
  * internal-tool-backend/src/shared/constants/legal.ts. Bump both whenever the
  * wording of any of the three pages changes.
  */
-export const LEGAL_VERSION = "2026-11-16";
+export const LEGAL_VERSION = "2026-12-05";
 
 const MONTHS = [
   "January",
@@ -100,8 +100,9 @@ export const SUBPROCESSORS: Subprocessor[] = [
     location: "United States",
   },
   {
-    name: "Meta (WhatsApp)",
-    purpose: "Carries messages between you and the WhatsApp assistant.",
+    name: "Meta (WhatsApp, Facebook and Instagram)",
+    purpose:
+      "Carries messages between you and the WhatsApp assistant. If you accept cookies, the Meta Pixel and Conversions API measure our Facebook and Instagram adverts.",
     location: "United States and other countries",
   },
   {

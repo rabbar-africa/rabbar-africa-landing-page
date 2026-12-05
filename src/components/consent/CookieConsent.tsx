@@ -5,8 +5,9 @@ import Link from "next/link";
 import Script from "next/script";
 import { Cookie } from "lucide-react";
 import { ADS_ID, GA_ID } from "@/lib/gtag";
+import { META_PIXEL_ID, metaPixelSnippet } from "@/lib/meta";
 import {
-  clearGoogleCookies,
+  clearTrackingCookies,
   OPEN_SETTINGS_EVENT,
   readConsent,
   saveConsent,
@@ -27,15 +28,16 @@ const DENIED = {
 };
 
 /**
- * Cookie banner, and the only place Google Analytics and Google Ads are
- * loaded.
+ * Cookie banner, and the only place Google Analytics, Google Ads and the Meta
+ * Pixel are loaded.
  *
- * Nothing from Google loads until the visitor taps Accept: not even Consent
- * Mode's cookieless pings, which still send data to Google. Accept loads both
- * tags with consent granted and records the current page view. Decline loads
- * nothing. The footer's "Cookie settings" link reopens the banner; declining
- * after accepting withdraws consent, deletes Google's cookies and reloads the
- * page so the scripts stop.
+ * Nothing from Google or Meta loads until the visitor taps Accept: not even
+ * Google Consent Mode's cookieless pings, which still send data to Google.
+ * Accept loads the tags with consent granted and records the current page
+ * view. Decline loads nothing. The footer's "Cookie settings" link reopens
+ * the banner; declining after accepting withdraws consent, deletes the
+ * tracking cookies and reloads the page so the scripts stop. The choice is
+ * shared with the web app through a cookie on .rabbar.africa.
  */
 export function CookieConsent() {
   // The saved choice. On the server, and in the first render, it's
@@ -68,12 +70,14 @@ export function CookieConsent() {
     setSettingsOpen(false);
     if (hadAccepted) {
       window.gtag?.("consent", "update", DENIED);
-      clearGoogleCookies();
+      window.fbq?.("consent", "revoke");
+      clearTrackingCookies();
       window.location.reload();
     }
   }, [choice]);
 
   const loadGoogle = choice === "accepted" && Boolean(GA_ID || ADS_ID);
+  const loadMeta = choice === "accepted" && Boolean(META_PIXEL_ID);
   const firstTag = GA_ID || ADS_ID;
 
   return (
@@ -99,6 +103,12 @@ export function CookieConsent() {
         </>
       )}
 
+      {loadMeta && (
+        <Script id="meta-pixel" strategy="afterInteractive">
+          {metaPixelSnippet(META_PIXEL_ID!)}
+        </Script>
+      )}
+
       {open && (
         <div
           role="region"
@@ -119,10 +129,11 @@ export function CookieConsent() {
                   Can we use cookies for analytics and ads?
                 </h2>
                 <p className="mt-1 text-sm leading-relaxed text-gray-600">
-                  With your permission, Google Analytics and Google Ads set
-                  cookies to count visits and measure our adverts. Nothing is
-                  set unless you accept, and the website works either way. You
-                  can change your mind at any time from{" "}
+                  With your permission, Google Analytics, Google Ads and the
+                  Meta Pixel set cookies to count visits and measure our adverts
+                  on Google, Facebook and Instagram. Nothing is set unless you
+                  accept, and the website and app work either way. You can
+                  change your mind at any time from{" "}
                   <span className="whitespace-nowrap">“Cookie settings”</span>{" "}
                   at the bottom of every page. See our{" "}
                   <Link

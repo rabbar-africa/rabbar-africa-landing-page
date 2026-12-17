@@ -20,7 +20,7 @@ export const COMPANY = {
  * internal-tool-backend/src/shared/constants/legal.ts. Bump both whenever the
  * wording of any of the three pages changes.
  */
-export const LEGAL_VERSION = "2026-12-05";
+export const LEGAL_VERSION = "2026-12-17";
 
 const MONTHS = [
   "January",
@@ -110,6 +110,12 @@ export const SUBPROCESSORS: Subprocessor[] = [
     purpose:
       "Sends our emails: verification codes, password resets, billing notices and statements.",
     location: "United States",
+  },
+  {
+    name: "PostHog",
+    purpose:
+      "Shows us how the Rabbar Africa app is used, with the account holder’s name, email address and business name, and records the signup page and, in a business’s first seven days, the dashboard, add customer and create invoice pages. Your customers’ details are hidden before a recording leaves the browser.",
+    location: "Germany (EU)",
   },
   {
     name: "Paystack",

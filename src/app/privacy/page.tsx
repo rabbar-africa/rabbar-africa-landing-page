@@ -122,6 +122,22 @@ const sections: LegalSection[] = [
           contact details for the people we deal with at your organisation, and
           information about the vehicles you ask us to maintain.
         </p>
+        <p id="app-usage">
+          <strong>How you use the {APP}, whatever your cookie choice.</strong>{" "}
+          We use PostHog to see which parts of the app people open and which
+          steps they finish, such as creating a first invoice, along with their
+          browser, device and approximate location. We also record the signup
+          page: what is on it, where you tap and scroll, and how long each step
+          takes. During a business’s first seven days we may record three more
+          pages the same way: the dashboard, the add customer form and the
+          create invoice form. What you type, your logo, and your customers’
+          names, contact details, vehicles and amounts are hidden before a
+          recording leaves your browser. Once you have an account, we link this
+          to your name, email address, business name and plan, so we can help if
+          you get stuck. It sets no cookies and stores nothing on your device,
+          so the cookie banner does not control it. To object, write to{" "}
+          <Email />.
+        </p>
         <p>
           <strong>Automatically, if you accept cookies.</strong> On our website
           and in the {APP}, and only if you accept cookies, Google Analytics,
@@ -166,6 +182,10 @@ const sections: LegalSection[] = [
             [
               "Provide support, keep our services secure, prevent fraud and misuse, and fix problems",
               "Our legitimate interests",
+            ],
+            [
+              "See how the app is used, including the recordings described in section 2, to find and fix what stops people",
+              "Our legitimate interest in making the app work for the people who use it. You can object at any time",
             ],
             [
               "Understand how our website is used and whether our advertising works",
@@ -446,6 +466,11 @@ const sections: LegalSection[] = [
           work fully either way. Your choice is saved in a cookie on
           rabbar.africa, so the website and the {APP} share it and you are only
           asked once.
+        </p>
+        <p>
+          <strong>PostHog, in the {APP}, uses no cookies.</strong> It runs
+          whatever you choose in the banner. Section 2 says what it collects and
+          how to object.
         </p>
         <p>
           <strong>Cookies the {APP} always uses</strong> are the ones it needs
